@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+const page = {
+  title: 'Big LED: Contact and Support — Jan Huber',
+  path: '/big-led/contact',
+  lang: 'en',
+  seo: [{ name: 'description', content: 'Contact and support for Big LED on iPhone, iPad and Mac.' }],
+};
+---
+<PageLayout page={page}>
+  <h1>Big LED:<br />Contact and Support</h1>
+  <p>Questions or a problem with Big LED? Include your device, system version and what happened.</p>
+  <form action="https://usebasin.com/f/ff509d632e80" method="POST" class="contact-form">
+    <input type="hidden" name="form_source" value="/big-led/contact" />
+    <input type="hidden" name="site_source" value="jan-huber-astro" />
+    <label>Your name (required)<input name="name" type="text" autocomplete="name" maxlength="200" required /></label>
+    <label>Email (required)<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+    <label>Your message (required)<textarea name="message" rows="7" maxlength="10000" required></textarea></label>
+    <p>Your message is sent through Basin so we can reply. See the <a href="/big-led/privacy-policy#support">Privacy Policy</a>.</p>
+    <button type="submit">Send</button>
+  </form>
+</PageLayout>

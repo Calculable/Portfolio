@@ -1,0 +1,30 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/portfolio.css';
+import '../styles/big-led.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const description = 'Create animated LED messages for iPhone, iPad and Mac. Play them fullscreen or export them as videos.';
+const canonical = new URL(`${base}/big-led/`, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Big LED — Animated LED messages</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#d5ff00" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href={`${base}/media/big-led/icon.png`} />
+  <meta property="og:title" content="Big LED — Animated LED messages" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={new URL(`${base}/media/big-led/icon.png`, Astro.site).href} />
+</head>
+<body class="led-site">
+  <a class="led-skip" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main"><slot /></main>
+</body>
+</html>

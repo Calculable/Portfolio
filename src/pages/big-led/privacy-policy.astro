@@ -1,0 +1,44 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+const page = {
+  title: 'Big LED: Privacy Policy — Jan Huber',
+  path: '/big-led/privacy-policy',
+  lang: 'en',
+  seo: [{ name: 'description', content: 'How Big LED handles saved messages, iCloud sync, online text sources, exports and support.' }],
+};
+---
+<PageLayout page={page}>
+  <h1>Big LED:<br />Privacy Policy</h1>
+  <p>Last updated: December 4, 2026.</p>
+  <p>This policy covers Big LED for iPhone, iPad and Mac, beta testing, this website and support. The developer is Jan Huber; contact details are in the <a href="/kontakt">Impressum</a>.</p>
+  <p><strong>Big LED stores your sequences on your device and synchronises them through Apple’s iCloud when available. It has no developer-operated user accounts, advertising or embedded analytics SDK.</strong> Online text sources, Apple services and support involve the processing described below.</p>
+
+  <h2>Saved messages and iCloud</h2>
+  <p>The app saves your sequences, including their names, message text, selected images, appearance, animation and effect settings, timing, and configured text-source URLs. It also stores display preferences and sync-status information locally.</p>
+  <p>When iCloud is available for the app, the sequence library is synchronised through CloudKit in your Apple account. This includes images and text-source URLs saved in a sequence. The app does not send the library to a developer-operated server. Apple processes iCloud data under its own privacy terms. See <a href="https://support.apple.com/en-us/102651">Apple’s iCloud data security information</a>.</p>
+  <p>You can delete sequences in the app and manage Big LED’s iCloud access and storage in system settings. Deletions are synchronised when a connection is available; sync records may retain identifiers and modification dates to record a deletion. Removing the app alone does not necessarily remove iCloud data, device backups or previously exported files.</p>
+
+  <h2>Online text and weather</h2>
+  <p>Displaying a message backed by an online text source sends requests directly from your device to the configured URL, including periodic refreshes while it is being displayed. Exporting such a sequence also retrieves its text. The provider receives your IP address, the requested URL and technical request information. Information included in the URL is therefore shared with that provider.</p>
+  <p>The bundled regional-weather example uses wttr.in. Its initial URL is based on the device’s region and language settings, not GPS location. A location you put into a custom weather URL is sent to that provider. You can edit or remove online sources and use your own offline text instead. Retrieved text is held temporarily for display and fallback handling. The destination provider’s privacy rules apply.</p>
+
+  <h2>Images, video export and sharing</h2>
+  <p>Big LED imports only images you select through the system photo or file picker. A resized copy becomes part of the saved sequence and may be synchronised through iCloud. The app does not request camera, microphone, contacts or location access.</p>
+  <p>Videos are rendered on your device. On iPhone and iPad, saving an exported video to Photos requests permission to add media. Sharing a video sends it to the app or recipient you select; their privacy rules apply. Exported videos can contain your message text, selected images and retrieved online text. Copies in Photos, files or other apps remain there until you remove them.</p>
+
+  <h2>Diagnostics and TestFlight</h2>
+  <p>Apple may provide crash reports and aggregated app statistics according to your sharing settings. We use available information to investigate faults and improve Big LED. See <a href="https://www.apple.com/legal/privacy/data/en/app-analytics/">Apple’s App Analytics privacy notice</a>.</p>
+  <p>For TestFlight beta versions, Apple automatically collects and shares crash logs and usage information with the developer. Feedback may contain comments, screenshots and contact details; name and email visibility depends on the invitation method. We use this information to improve the app and related products and respond to feedback, not for advertising or third-party sharing. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>.</p>
+
+  <h2 id="support">Contact and support</h2>
+  <p>The contact form processes your name, email address and message to answer your request. It also submits identifiers for the page and website. Basin, operated by Moonshot Ventures, Inc., handles delivery and spam prevention and receives technical connection information such as your IP address. Our email service processes the resulting correspondence. See <a href="https://usebasin.com/privacy">Basin’s privacy policy</a>.</p>
+  <p>The form loads no Basin script. Submitting it opens Basin’s response page. Do not include passwords or unnecessary sensitive information. Providing a reply address and enough detail is necessary for us to respond. We do not sell support correspondence or use it for targeted advertising.</p>
+
+  <h2>This website</h2>
+  <p>GitHub Pages serves the website and its locally hosted videos and images, processing technical request information for delivery and security. The Big LED project page has no third-party video player or analytics script.</p>
+  <p>The published support and privacy pages use the portfolio’s GoatCounter statistics unless your browser sends “Do Not Track”. These statistics cover page views, referrers and technical details such as browser, operating system, screen size and approximate location. GoatCounter does not use analytics cookies; IP and browser information are processed temporarily to distinguish visits.</p>
+  <p>See the <a href="/datenschutzerklaerung">general website privacy policy</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> and <a href="https://www.goatcounter.com/help/privacy">GoatCounter’s privacy information</a>. External links are governed by the destination’s privacy rules.</p>
+
+  <h2>Privacy requests</h2>
+  <p>For questions or requests to access, correct or delete personal information you have provided to us, use <a href="/big-led/contact">Big LED support</a>. Data held in your Apple account, selected online sources or sharing destinations is managed through those services.</p>
+</PageLayout>

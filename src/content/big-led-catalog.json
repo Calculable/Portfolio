@@ -1,0 +1,17 @@
+{
+  "animations": 103,
+  "basicAnimations": 6,
+  "basicEffects": 4,
+  "catalogAnimations": 97,
+  "catalogEffects": 70,
+  "displayStyles": 8,
+  "effects": 74,
+  "verifiedOn": "2026-12-04",
+  "counting": "Selectable catalog entries plus basic animations/effects; excludes static Hold, catalog placeholders and retired entries. Includes animations for text with images.",
+  "sourceFiles": {
+    "MotionControls.swift": "ad696c62146399d76b06e6e72ca9d55350a0f4242ea63892b228ff1051246d83",
+    "OverlayCatalog.swift": "99a03254f41c35f5993d3c3100c66e93be2a96078f1b62f999894628afc246ff",
+    "EffectGallery.swift": "22a0d2ab8fd609262698ad0e676d0c92b931bcdb0e979dfde86f218ef8bc6add",
+    "BigLED.swift": "54cdbbe8c527275108ffc9c6ad134c8e8226def27b90a0a7b5e3805ad6e1bf6e"
+  }
+}

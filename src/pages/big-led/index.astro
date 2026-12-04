@@ -1,0 +1,97 @@
+---
+import Layout from '../../layouts/BigLEDLayout.astro';
+import catalog from '../../content/big-led-catalog.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const media = `${base}/media/big-led`;
+const demos = [
+  {file:'fold', title:'Paper fold'},
+  {file:'cut', title:'Split type'},
+  {file:'echo', title:'Outline echo'},
+  {file:'neon', title:'Neon'},
+  {file:'pixels', title:'LED wave'},
+  {file:'lights', title:'Stage lights'},
+];
+---
+<Layout>
+  <section class="led-hero">
+    <div class="led-wrap led-hero-grid">
+      <div class="led-hero-copy">
+        <h1>BIG<br />LED</h1>
+        <p class="led-intro">Create animated LED messages for iPhone, iPad and Mac. Play them fullscreen or export them as videos.</p>
+        <dl class="led-counts"><div><dt>Animations</dt><dd>{catalog.animations}</dd></div><div><dt>Effects</dt><dd>{catalog.effects}</dd></div></dl>
+      </div>
+      <div class="led-hero-film" id="trailer">
+        <div class="led-video-shell">
+          <video id="led-trailer" controls playsinline preload="none" poster={`${media}/trailer-poster.jpg`} aria-label="Big LED official trailer, 25 seconds, with music">
+            <source src={`${media}/trailer.mp4`} type="video/mp4" />
+            <a href={`${media}/trailer.mp4`}>Watch the Big LED trailer</a>
+          </video>
+          <button class="led-play" type="button" aria-label="Play Big LED trailer with sound" hidden><span class="led-play-icon" aria-hidden="true">▶</span><span>TRAILER</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="examples" class="led-examples led-wrap">
+    <div class="led-examples-heading"><h2>EXAMPLES</h2><button id="led-motion-toggle" type="button" aria-controls="led-demos" hidden>Pause animations</button></div>
+    <div class="led-demo-grid" id="led-demos">
+      {demos.map(demo => <figure class="led-demo">
+        <video class="led-loop" autoplay muted loop playsinline controls preload="metadata" poster={`${media}/showcase-${demo.file}.jpg`} aria-label={`${demo.title} animation, without sound`}>
+          <source src={`${media}/showcase-${demo.file}.mp4`} type="video/mp4" />
+          <a href={`${media}/showcase-${demo.file}.mp4`}>Watch {demo.title}</a>
+        </video>
+        <figcaption>{demo.title}</figcaption>
+      </figure>)}
+    </div>
+  </section>
+</Layout>
+<script>
+  const trailer = document.querySelector<HTMLVideoElement>('#led-trailer');
+  const playButton = document.querySelector<HTMLButtonElement>('.led-play');
+  if (trailer && playButton) {
+    playButton.hidden = false;
+    playButton.addEventListener('click', async () => {
+      try { await trailer.play(); } catch { playButton.hidden = true; trailer.focus(); }
+    });
+    trailer.addEventListener('play', () => { playButton.hidden = true; });
+    trailer.addEventListener('ended', () => { playButton.hidden = false; });
+    trailer.addEventListener('error', () => { playButton.hidden = true; });
+  }
+  const loops = [...document.querySelectorAll<HTMLVideoElement>('.led-loop')];
+  const toggle = document.querySelector<HTMLButtonElement>('#led-motion-toggle');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled = !reducedMotion.matches;
+  const visible = new Set<HTMLVideoElement>();
+  function updatePlayback() {
+    if (toggle) toggle.textContent = enabled ? 'Pause animations' : 'Play animations';
+    for (const video of loops) {
+      if (enabled && visible.has(video) && !document.hidden && (!trailer || trailer.paused || trailer.ended)) {
+        video.play().catch(() => { video.controls = true; });
+      } else video.pause();
+    }
+  }
+  for (const video of loops) {
+    video.muted = true;
+    video.autoplay = false;
+    video.controls = false;
+    video.pause();
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target as HTMLVideoElement;
+      if (entry.isIntersecting) visible.add(video); else visible.delete(video);
+    }
+    updatePlayback();
+  }, {threshold: 0.15});
+  for (const video of loops) observer.observe(video);
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => { enabled = !enabled; updatePlayback(); });
+  }
+  reducedMotion.addEventListener('change', () => { enabled = !reducedMotion.matches; updatePlayback(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) trailer?.pause();
+    updatePlayback();
+  });
+  for (const event of ['play', 'pause', 'ended']) trailer?.addEventListener(event, updatePlayback);
+  updatePlayback();
+</script>
